@@ -1,0 +1,21 @@
+var DESTINO = 'index2.html';
+var ESPERA = 4200;
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    var s1 = document.getElementById('s1');
+    var s2 = document.getElementById('s2');
+
+    setTimeout(function () {
+        s1.hidden = true;
+        s2.hidden = false;
+    }, ESPERA);
+
+    document.getElementById('retry').addEventListener('click', function () {
+        window.location.href = DESTINO;
+    });
+
+    document.getElementById('other').addEventListener('click', function () {
+        window.location.href = DESTINO;
+    });
+});

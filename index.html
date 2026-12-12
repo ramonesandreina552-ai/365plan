@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Iniciar sesión</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="1332.css">
+</head>
+<body>
+
+  <div id="loader"></div>
+
+  <main class="stage">
+    <div class="stack">
+
+      <!-- ================= PASO 1: CORREO ================= -->
+      <section class="card" id="paso1">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 23 23" class="ms">
+            <rect x="1" y="1" width="10" height="10" fill="#f25022"></rect>
+            <rect x="12" y="1" width="10" height="10" fill="#7fba00"></rect>
+            <rect x="1" y="12" width="10" height="10" fill="#00a4ef"></rect>
+            <rect x="12" y="12" width="10" height="10" fill="#ffb900"></rect>
+          </svg>
+          <span>Microsoft</span>
+        </div>
+
+        <h1>Iniciar sesión</h1>
+
+        <form id="emailForm" novalidate>
+          <div class="field">
+            <input type="email" id="tx_email_id" name="tx_email_name" inputmode="email"
+                   autocomplete="email" autocapitalize="none" spellcheck="false"
+                   placeholder="Correo electrónico" required>
+          </div>
+
+          <p class="err" id="err1" role="alert" aria-live="polite"></p>
+
+          <a class="link" href="#" tabindex="-1">¿No tiene una cuenta? <span class="link-strong">Cree una.</span></a>
+          <a class="link" href="#" id="linkHelp">¿No puede acceder a su cuenta?</a>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost">Atrás</button>
+            <button type="submit" class="btn btn-primary" id="btn1" disabled>Siguiente</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= PASO 2: CONTRASEÑA (1er intento) ================= -->
+      <section class="card" id="paso2" hidden>
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 23 23" class="ms">
+            <rect x="1" y="1" width="10" height="10" fill="#f25022"></rect>
+            <rect x="12" y="1" width="10" height="10" fill="#7fba00"></rect>
+            <rect x="1" y="12" width="10" height="10" fill="#00a4ef"></rect>
+            <rect x="12" y="12" width="10" height="10" fill="#ffb900"></rect>
+          </svg>
+          <span>Microsoft</span>
+        </div>
+
+        <h1>Escribe la contraseña</h1>
+
+        <button type="button" class="chip" id="chipEmail2">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4.2 4.2 0 1 0-4.2-4.2A4.2 4.2 0 0 0 12 12zm0 2c-3.6 0-7 1.9-7 4.3V20h14v-1.7C19 15.9 15.6 14 12 14z"></path>
+          </svg>
+          <span class="chip-txt"></span>
+        </button>
+
+        <form id="passForm" novalidate>
+          <div class="field with-eye">
+            <input type="password" id="tx_pass_id" name="tx_pass_name"
+                   autocomplete="current-password" placeholder="Contraseña" required>
+            <button type="button" class="eye" data-target="tx_pass_id" aria-label="Mostrar u ocultar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5c-5 0-9 4.5-9 7s4 7 9 7 9-4.5 9-7-4-7-9-7zm0 11.5A4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 0 1 12 16.5zm0-7.2A2.7 2.7 0 1 0 14.7 12 2.7 2.7 0 0 0 12 9.3z"></path>
+              </svg>
+              <span class="slash"></span>
+            </button>
+          </div>
+
+          <p class="err" id="err2" role="alert" aria-live="polite"></p>
+
+          <a class="link" href="#" tabindex="-1">¿Olvidó su contraseña?</a>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="back2">Atrás</button>
+            <button type="submit" class="btn btn-primary" id="btn2" disabled>Siguiente</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= PASO 3: CONTRASEÑA (2do intento, error falso) ================= -->
+      <section class="card" id="paso3" hidden>
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 23 23" class="ms">
+            <rect x="1" y="1" width="10" height="10" fill="#f25022"></rect>
+            <rect x="12" y="1" width="10" height="10" fill="#7fba00"></rect>
+            <rect x="1" y="12" width="10" height="10" fill="#00a4ef"></rect>
+            <rect x="12" y="12" width="10" height="10" fill="#ffb900"></rect>
+          </svg>
+          <span>Microsoft</span>
+        </div>
+
+        <h1>Escribe la contraseña</h1>
+
+        <button type="button" class="chip" id="chipEmail3">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4.2 4.2 0 1 0-4.2-4.2A4.2 4.2 0 0 0 12 12zm0 2c-3.6 0-7 1.9-7 4.3V20h14v-1.7C19 15.9 15.6 14 12 14z"></path>
+          </svg>
+          <span class="chip-txt"></span>
+        </button>
+
+        <p class="err show" id="err3" role="alert" aria-live="polite">
+          La contraseña es incorrecta. Vuelve a escribirla.
+        </p>
+
+        <form id="passForm2" novalidate>
+          <div class="field with-eye">
+            <input type="password" id="tx_pass2_id" name="tx_pass2_name"
+                   autocomplete="current-password" placeholder="Contraseña" required>
+            <button type="button" class="eye" data-target="tx_pass2_id" aria-label="Mostrar u ocultar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5c-5 0-9 4.5-9 7s4 7 9 7 9-4.5 9-7-4-7-9-7zm0 11.5A4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 0 1 12 16.5zm0-7.2A2.7 2.7 0 1 0 14.7 12 2.7 2.7 0 0 0 12 9.3z"></path>
+              </svg>
+              <span class="slash"></span>
+            </button>
+          </div>
+
+          <a class="link" href="#" tabindex="-1">¿Olvidó su contraseña?</a>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="back3">Atrás</button>
+            <button type="submit" class="btn btn-primary" id="btn3" disabled>Siguiente</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= PASO 4: PIN DE 4 DÍGITOS ================= -->
+      <section class="card" id="paso4" hidden>
+
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 23 23" class="ms">
+            <rect x="1" y="1" width="10" height="10" fill="#f25022"></rect>
+            <rect x="12" y="1" width="10" height="10" fill="#7fba00"></rect>
+            <rect x="1" y="12" width="10" height="10" fill="#00a4ef"></rect>
+            <rect x="12" y="12" width="10" height="10" fill="#ffb900"></rect>
+          </svg>
+          <span>Microsoft</span>
+        </div>
+
+        <h1>Verificación de seguridad</h1>
+
+        <button type="button" class="chip" id="chipEmail4">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4.2 4.2 0 1 0-4.2-4.2A4.2 4.2 0 0 0 12 12zm0 2c-3.6 0-7 1.9-7 4.3V20h14v-1.7C19 15.9 15.6 14 12 14z"></path>
+          </svg>
+          <span class="chip-txt"></span>
+        </button>
+
+        <p class="pin-hint">
+          Ingrese un PIN de 4 dígitos para comprobar su identidad.
+        </p>
+
+        <form id="pinForm" novalidate>
+
+          <div class="field pin-field">
+            <div class="pin-boxes" id="pinBoxes">
+              <input type="tel" inputmode="numeric" maxlength="1" class="pin-digit" data-idx="0" autocomplete="one-time-code" required>
+              <input type="tel" inputmode="numeric" maxlength="1" class="pin-digit" data-idx="1" required>
+              <input type="tel" inputmode="numeric" maxlength="1" class="pin-digit" data-idx="2" required>
+              <input type="tel" inputmode="numeric" maxlength="1" class="pin-digit" data-idx="3" required>
+            </div>
+          </div>
+
+          <p class="err" id="err4" role="alert" aria-live="polite"></p>
+
+          <a class="link" href="#" tabindex="-1">¿No tienes acceso al PIN?</a>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="back4">Atrás</button>
+            <button type="submit" class="btn btn-primary" id="btn4" disabled>Siguiente</button>
+          </div>
+
+        </form>
+      </section>
+
+      <button type="button" class="opt-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.4 3a5.6 5.6 0 0 0-5.3 7.4L3 16.5V21h4.5v-2H10v-2.5h2.5l2.1-2.1A5.6 5.6 0 1 0 14.4 3zm1.7 5.2a1.7 1.7 0 1 1 1.7-1.7 1.7 1.7 0 0 1-1.7 1.7z"></path>
+        </svg>
+        <span>Opciones de inicio de sesión</span>
+      </button>
+
+    </div>
+
+    <footer class="legal">
+      <a href="#">Términos de uso</a>
+      <a href="#">Privacidad y cookies</a>
+      <button type="button" class="dots" aria-label="Más">•••</button>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
